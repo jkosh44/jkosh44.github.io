@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 496" width="860" height="496" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="860" height="496" fill="#fff"/>
+<line x1="120" y1="68" x2="120" y2="476" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="440" y1="68" x2="440" y2="476" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="760" y1="68" x2="760" y2="476" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="429" y="166" width="22" height="248" rx="5" fill="#f6c6c6" stroke="#000" stroke-width="2"/>
+<rect x="70.0" y="24" width="100" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="120" y="52" text-anchor="middle" font-weight="bold">Client</text>
+<rect x="390.0" y="24" width="100" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="440" y="52" text-anchor="middle" font-weight="bold">Replica</text>
+<rect x="710.0" y="24" width="100" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="760" y="52" text-anchor="middle" font-weight="bold">URL</text>
+<line x1="120" y1="144" x2="440" y2="144" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="280.0" y="136" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">DownloadAndSet(url)</text>
+<line x1="440" y1="192" x2="760" y2="192" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="600.0" y="184" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Download</text>
+<line x1="120" y1="240" x2="440" y2="240" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="280.0" y="232" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Set(key, value)</text>
+<rect x="324.6328125" y="266" width="230.734375" height="36" rx="9" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="440.0" y="290" text-anchor="middle" font-style="italic">Set waits for the download</text>
+<line x1="760" y1="340" x2="440" y2="340" stroke="#000" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="600.0" y="332" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Keys and values</text>
+<rect x="339.921875" y="368" width="200.15625" height="36" rx="9" fill="#aadcaa" stroke="#000" stroke-width="2.5"/>
+<text x="440" y="392" text-anchor="middle">Write downloaded data</text>
+<rect x="391.1328125" y="420" width="97.734375" height="36" rx="9" fill="#aadcaa" stroke="#000" stroke-width="2.5"/>
+<text x="440" y="444" text-anchor="middle">Apply Set</text>
+</svg>
