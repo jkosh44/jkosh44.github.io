@@ -31,7 +31,11 @@ Consider a Raft group that is replicating a durable hash map, with the following
 - `Read(key) -> value`
 - `Set(key, value)`
 
-Now imagine we wanted to add a new operation, `DownloadAndSet(url)`, that downloads keys and values over the network and inserts them into the hash map. Let's assume that we have a fast way to insert all of the downloaded keys into our hash map after they've been downloaded. Let's also assume that the data behind a URL never changes or is deleted, so every replica that downloads it gets the same bytes. How can we implement this download operation without suffering from head-of-line blocking? While we're using a specific example, the approaches that we discuss can generalize to any operation that has the following shape.
+Now imagine we wanted to add a new operation, `DownloadAndSet(url)`, that downloads keys and values over the network and inserts them into the hash map. Let's assume that we have a fast way to insert all of the downloaded keys into our hash map after they've been downloaded. Let's also assume that the data behind a URL never changes or is deleted, so every replica that downloads it gets the same bytes. How can we implement this download operation without suffering from head-of-line blocking?
+
+Two operations are commutative, or commute, if running them in either order produces the same end state. Raft executes every operation serially in log order, so it never takes advantage of commutativity, but we can.
+
+While we're using a specific example, the approaches that we discuss can generalize to any operation that has the following shape.
 
 1. Slow-running task that does not conflict with other entries, i.e. is commutative with other operations.
 2. Fast task that does conflict with other entries, i.e. is not commutative with other operations.
