@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 886" width="860" height="886" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="860" height="886" fill="#fff"/>
+<rect x="8" y="320" width="844" height="222" rx="14" fill="#e1ebf7" stroke="#6f8fbf" stroke-width="2" stroke-dasharray="8 5"/>
+<line x1="90" y1="68" x2="90" y2="866" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="330" y1="68" x2="330" y2="866" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="600" y1="68" x2="600" y2="866" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="780" y1="68" x2="780" y2="866" stroke="#444" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="24" y="341" font-style="italic" font-weight="bold" fill="#3b5b8c" stroke="#e1ebf7" stroke-width="6" paint-order="stroke" stroke-linejoin="round">Downloading in the background, other entries keep being applied</text>
+<rect x="40.0" y="24" width="100" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="90" y="52" text-anchor="middle" font-weight="bold">Client</text>
+<rect x="280.0" y="24" width="100" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="330" y="52" text-anchor="middle" font-weight="bold">Leader</text>
+<rect x="541.5546875" y="24" width="116.890625" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="600" y="52" text-anchor="middle" font-weight="bold">Followers</text>
+<rect x="730.0" y="24" width="100" height="44" rx="9" fill="#ffffbf" stroke="#000" stroke-width="2.5"/>
+<text x="780" y="52" text-anchor="middle" font-weight="bold">URL</text>
+<line x1="90" y1="144" x2="330" y2="144" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="210.0" y="136" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">DownloadAndSet(url)</text>
+<line x1="330" y1="192" x2="600" y2="192" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="465.0" y="184" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Replicate StageDownload(url)</text>
+<line x1="600" y1="240" x2="330" y2="240" stroke="#000" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="465.0" y="232" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Acknowledge</text>
+<rect x="295.0" y="266" width="340" height="36" rx="9" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="465.0" y="290" text-anchor="middle" font-style="italic">StageDownload(url) is committed</text>
+<line x1="330" y1="376" x2="780" y2="376" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="555.0" y="368" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Download</text>
+<line x1="600" y1="424" x2="780" y2="424" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="690.0" y="416" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Download</text>
+<line x1="780" y1="472" x2="330" y2="472" stroke="#000" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="555.0" y="464" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Keys and values</text>
+<line x1="780" y1="520" x2="600" y2="520" stroke="#000" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="690.0" y="512" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Keys and values</text>
+<line x1="600" y1="582" x2="330" y2="582" stroke="#000" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="465.0" y="574" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Done downloading</text>
+<rect x="243.1640625" y="608" width="173.671875" height="36" rx="9" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="330.0" y="632" text-anchor="middle" font-style="italic">n replicas are done</text>
+<line x1="330" y1="682" x2="600" y2="682" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="465.0" y="674" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Replicate ApplyDownload(url)</text>
+<line x1="600" y1="730" x2="330" y2="730" stroke="#000" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="465.0" y="722" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Acknowledge</text>
+<rect x="295.0" y="756" width="340" height="36" rx="9" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="465.0" y="780" text-anchor="middle" font-style="italic">ApplyDownload(url) is committed</text>
+<rect x="229.921875" y="810" width="200.15625" height="36" rx="9" fill="#aadcaa" stroke="#000" stroke-width="2.5"/>
+<text x="330" y="834" text-anchor="middle">Write downloaded data</text>
+<rect x="499.921875" y="810" width="200.15625" height="36" rx="9" fill="#aadcaa" stroke="#000" stroke-width="2.5"/>
+<text x="600" y="834" text-anchor="middle">Write downloaded data</text>
+</svg>
