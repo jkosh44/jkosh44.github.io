@@ -6,27 +6,17 @@ published: true
 
 <script src="/assets/js/raft-timeline.js" defer></script>
 
-Raft[^raft] is one of the most popular choices for replication in distributed systems and databases. So popular, in fact, that there have been talks arguing that it shouldn't be the default anymore[^enough]. Raft falls under the consensus family of replication algorithms. The power of consensus is that it (somewhat) easily allows us to consistently replicate state machines, not just rows in a database, in the presence of failing replicas. Each replica has a copy of some state machine, operations are replicated among them, and each replica applies the operations to the state machines independently. Consensus guarantees that as long as the operations are deterministic, each replica will reach the same state. Among consensus algorithms, Raft is one of the most popular because of its simplicity. It was designed specifically to be simpler than Paxos[^paxos].
+Raft[^raft] is one of the most popular choices for replication in distributed systems and databases. Raft falls under the consensus family of replication algorithms. The power of consensus is that it (somewhat) easily allows us to consistently replicate state machines, not just rows in a database, in the presence of failing replicas. Each replica has a copy of some state machine, operations are replicated among them, and each replica applies the operations to its copy independently.
 
-While this post will focus on Raft, the content likely applies to many (maybe all?) other consensus algorithms. Part of what allows Raft to provide its guarantees is that each replica applies each operation sequentially with no concurrency[^umactually]. This may sound like it makes high throughput hard to achieve in Raft-based systems, and that's because it is! Systems that need high throughput are generally forced to shard/partition their state machines and run multiple Raft groups in parallel. In practice this can work very well and allow systems to get relatively high throughput.
+This post assumes you have a basic understanding of Raft, but here's a very quick refresher with the only bits that matter for us (somewhat simplified).
 
-![Data partitioned across many replicated state machines](/assets/img/raft-head-of-line-blocking/sharded-raft-groups.png)
-
-*Figure from Diego Ongaro's [Raft dissertation](https://github.com/ongardie/dissertation), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to PNG.*
-
-What about a single operation that is very slow? While shard `s` is applying a slow operation, other shards can continue to make progress, but applying all operations in `s` is blocked until the slow operation completes. This phenomenon is referred to as head-of-line blocking, the entry at the head of a queue blocks everything behind it. This blog post will focus on different ways of solving this problem in Raft.
-
-This blog post assumes you have some basic understanding of Raft, but for those that need a very quick refresher, here are the important and relevant bits (somewhat simplified).
-
-- Each replica maintains a durable ordered log of entries, where each entry is an operation.
-- Exactly one replica is elected as a leader at a time.
-- Leaders can accept new operations, append the operation to the log, and send the operations and log index to all other replicas.
-- After a quorum (majority) of replicas have durably appended the entry to the log, the entry is considered to be committed.
-- After an entry is committed, each replica applies that entry to its local copy of the state machine.
+- A leader accepts new operations, appends them to its log, and sends them to the other replicas.
+- Once a quorum (majority) of replicas have durably appended an entry, the entry is committed.
+- Each replica applies committed entries to its copy of the state machine one at a time, in log order, with no concurrency[^umactually].
 
 ![Replicated state machine architecture](/assets/img/raft-head-of-line-blocking/replicated-state-machine.png)
 
-*Figure from Diego Ongaro's [Raft dissertation](https://github.com/ongardie/dissertation), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to PNG.*
+That last bullet is a big part of what lets Raft provide its guarantees, but it also means a single slow operation blocks everything queued behind it. Systems that need high throughput usually shard their state machines across many Raft groups, so other shards can keep making progress, but within a single shard every operation waits for the slow one to finish. This phenomenon is referred to as head-of-line blocking, the entry at the head of a queue blocks everything behind it. This blog post will focus on different ways of solving this problem in Raft. The ideas likely apply to many (maybe all?) other consensus algorithms too.
 
 Consider a Raft group that is replicating a durable hash map, with the following two operations: 
 
