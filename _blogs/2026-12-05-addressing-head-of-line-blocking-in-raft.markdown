@@ -4,6 +4,8 @@ title:  "Addressing Head-of-Line Blocking in Raft"
 published: true
 ---
 
+<script src="/assets/js/raft-timeline.js" defer></script>
+
 Raft[^raft] is one of the most popular choices for replication in distributed systems and databases. So popular, in fact, that there have been talks arguing that it shouldn't be the default anymore[^enough]. Raft falls under the consensus family of replication algorithms. The power of consensus is that it (somewhat) easily allows us to consistently replicate state machines, not just rows in a database, in the presence of failing replicas. Each replica has a copy of some state machine, operations are replicated among them, and each replica applies the operations to the state machines independently. Consensus guarantees that as long as the operations are deterministic, each replica will reach the same state. Among consensus algorithms, Raft is one of the most popular because of its simplicity. It was designed specifically to be simpler than Paxos[^paxos].
 
 While this post will focus on Raft, the content likely applies to many (maybe all?) other consensus algorithms. Part of what allows Raft to provide its guarantees is that each replica applies each operation sequentially with no concurrency[^umactually]. This may sound like it makes high throughput hard to achieve in Raft-based systems, and that's because it is! Systems that need high throughput are generally forced to shard/partition their state machines and run multiple Raft groups in parallel. In practice this can work very well and allow systems to get relatively high throughput.
@@ -46,7 +48,8 @@ Downloading data over the network can commute with all of our other operations. 
 
 The naive approach is to do nothing. Treat our new operation the same as any other and run the whole thing sequentially in the apply step. We download and write all of our data in apply, and all other reads and writes wait for the download to complete. The benefit of this approach is simplicity, you don't need to do anything special. The downside is that it doesn't solve our problem. Latency for all other operations is destroyed as they have to wait to download potentially large amounts of data over the network. Depending on how much data we need to download and the bandwidth of our connection, reads and writes can be blocked for seconds to minutes. For most applications this is a non-starter. Some applications could potentially tolerate this slowdown, especially if the operation is rare enough.
 
-![Sequence diagram of the naive approach: the replica downloads the data and writes it before it can apply the Set that arrived after the request](/assets/img/raft-head-of-line-blocking/naive-approach.svg)
+<div class="raft-timeline" data-approach="naive"></div>
+<noscript><img src="/assets/img/raft-head-of-line-blocking/naive-approach.svg" alt="Sequence diagram of the naive approach: the replica downloads the data and writes it before it can apply the Set that arrived after the request"></noscript>
 
 # Entry Piggyback
 
@@ -58,7 +61,8 @@ Let's take a step back. Most Raft-based applications receive their data over the
 4. Leader replicates `DownloadedData((keys, values))` normally.
 5. Replicas apply `DownloadedData((keys, values))` by writing keys and values into their local hash map.
 
-![Sequence diagram of Entry Piggyback: the leader downloads the data while a Set commits, then replicates the downloaded data in a log entry](/assets/img/raft-head-of-line-blocking/entry-piggyback.svg)
+<div class="raft-timeline" data-approach="entry-piggyback"></div>
+<noscript><img src="/assets/img/raft-head-of-line-blocking/entry-piggyback.svg" alt="Sequence diagram of Entry Piggyback: the leader downloads the data while a Set commits, then replicates the downloaded data in a log entry"></noscript>
 
 So we've solved our problem, right? Well, technically yes. Reads and writes can be applied concurrently to our download, and we've removed head-of-line blocking from the apply step. We've essentially converted the `DownloadAndSet` operation into a normal `Set` operation at the leader. If the data we're downloading is small, then this is a perfectly reasonable and good approach. If the data is not small, then this approach starts to break down. Imagine that we're downloading 250 GB of data. Then we need a single log entry that is 250 GB, which has many drawbacks. 
 
@@ -92,7 +96,8 @@ That last approach had some good ideas. If we download our data outside of Raft,
 4. Once n replicas are done downloading, the leader replicates and commits a log entry `ApplyDownload(url)`.
 5. Replicas apply `ApplyDownload(url)` by writing already downloaded keys and values into the local hash map. If a replica is missing the data, it has to finish downloading now.
 
-![Sequence diagram of Preload: the leader and followers download concurrently while a Set commits, then ApplyDownload is replicated](/assets/img/raft-head-of-line-blocking/preload.svg)
+<div class="raft-timeline" data-approach="preload"></div>
+<noscript><img src="/assets/img/raft-head-of-line-blocking/preload.svg" alt="Sequence diagram of Preload: the leader and followers download concurrently while a Set commits, then ApplyDownload is replicated"></noscript>
 
 We no longer need to ship large amounts of data through the Raft log. Each replica can perform the download in parallel. All replicas apply the `ApplyDownload(url)` operation at the same log index, so they each reach the same consistent state. Great, right? Well, unfortunately, we've created a whole new set of problems. 
 
@@ -129,7 +134,8 @@ The full request then looks something like this:
 5. Leader replicates an `ApplyDownload(url)` entry through Raft.
 6. Replicas finish downloading data if they haven't already and write the downloaded keys and values into the hash map.
 
-![Sequence diagram of Stage then Commit: StageDownload is replicated, replicas download in the background, then ApplyDownload is replicated](/assets/img/raft-head-of-line-blocking/stage-then-commit.svg)
+<div class="raft-timeline" data-approach="stage-then-commit"></div>
+<noscript><img src="/assets/img/raft-head-of-line-blocking/stage-then-commit.svg" alt="Sequence diagram of Stage then Commit: StageDownload is replicated, replicas download in the background, then ApplyDownload is replicated"></noscript>
 
 A leader can abort the request at any time before an `ApplyDownload(url)` by replicating an `AbortDownload(url)` entry through Raft.
 
@@ -156,7 +162,7 @@ What about the writes that happen between (1) and (2)? They solve this in a clev
 
 Kudos MongoDB.
 
-This approach seems better in most ways than the [Preload](#preload) approach. So why don't more systems use it? Are there some downsides to this approach that I'm not seeing? Has anyone else used an approach like this with consensus algorithms? These are genuine questions. If you know the answers, then please reach out to me and let me know!
+This approach seems better in most ways than the [Preload](#preload) approach. The great part is that it generalizes to multiple different types of operations: bulk ingest, index creation, LSM tree compaction, etc. So why don't more systems use it? Are there some downsides to this approach that I'm not seeing? Has anyone else used an approach like this with consensus algorithms? These are genuine questions. If you know the answers, then please reach out to me and let me know!
 
 ---
 
