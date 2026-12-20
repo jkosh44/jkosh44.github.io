@@ -1,0 +1,125 @@
+/**
+ * Custom CSS for mobile responsiveness fixes
+ */
+
+/* Fix table layout on homepage */
+.tab {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tab td {
+  padding: 20px;
+  vertical-align: top;
+}
+
+.tab td.first {
+  width: 250px;
+}
+
+.tab td.second {
+  width: auto;
+}
+
+/* Make the table responsive on mobile */
+@media screen and (max-width: 768px) {
+  .tab {
+    display: block;
+  }
+
+  .tab td {
+    display: block;
+    width: 100%;
+    padding: 15px 0;
+  }
+
+  .tab td.first {
+    width: 100%;
+    text-align: center;
+  }
+
+  .tab td.first img {
+    max-width: 100%;
+    height: auto;
+    width: 200px;
+  }
+}
+
+/* Ensure images are properly sized on mobile */
+@media screen and (max-width: 768px) {
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Fix inline images in headings */
+  .post-content h1 a img,
+  .post-content h2 a img,
+  .post-content h3 a img {
+    width: 40px;
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+}
+
+/* Improve text wrapping */
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .wrapper {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .page-content {
+    padding: 20px 0;
+  }
+
+  .post-content {
+    padding: 15px 0;
+  }
+
+  /* Fix code blocks on mobile */
+  pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+}
+
+/* Ensure footer is properly laid out on mobile */
+@media screen and (max-width: 768px) {
+  .footer-col {
+    width: 100% !important;
+    float: none !important;
+    margin-bottom: 20px;
+  }
+
+  .footer-col-1,
+  .footer-col-2 {
+    width: 100% !important;
+  }
+
+  .footer-col-wrapper {
+    margin-left: 0;
+  }
+}
+
+/* Fix horizontal scrolling issues */
+@media screen and (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .wrapper {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
