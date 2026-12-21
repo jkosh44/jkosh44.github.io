@@ -6,6 +6,8 @@ published: true
 
 <script src="/assets/js/raft-timeline.js" defer></script>
 
+Slow operations in Raft block everything behind them. This post explores different ways of solving that problem for operations that can be decomposed into a slow commutative sub-operation and a fast noncommutative sub-operation.
+
 Raft[^raft] is one of the most popular choices for replication in distributed systems and databases. Raft falls under the consensus family of replication algorithms. The power of consensus is that it (somewhat) easily allows us to consistently replicate state machines, not just rows in a database, in the presence of failing replicas. Each replica has a copy of some state machine, operations are replicated among them, and each replica applies the operations to its copy independently.
 
 This post assumes you have a basic understanding of Raft, but here's a very quick refresher with the only bits that matter for us (somewhat simplified).
@@ -157,8 +159,6 @@ This approach seems better in most ways than the [Preload](#preload) approach. T
 ---
 
 [^raft]: [https://raft.github.io/](https://raft.github.io/)
-[^enough]: [https://transactional.blog/talk/enough-with-all-the-raft](https://transactional.blog/talk/enough-with-all-the-raft)
-[^paxos]: [https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf)
 [^umactually]: Um actually, there are variants and optimizations that do allow replicas to apply operations concurrently. That doesn't change the message of this blog post.
 [^rqlite]: [Restore docs](https://rqlite.io/docs/guides/backup/#restoring-from-cloud-storage), [startup download code](https://github.com/rqlite/rqlite/blob/09ffffe/cmd/rqlited/main.go#L153-L181), [entry serialization code](https://github.com/rqlite/rqlite/blob/09ffffe/store/store.go#L3264-L3277), [entry replication code](https://github.com/rqlite/rqlite/blob/09ffffe9627b52bfe94171ccc908b56442c7a4dd/store/store.go#L1978-L2012)
 [^inception]: I wrote this as a joke, but I actually think there might be an interesting idea here. A single Raft group could have multiple logs where the logs are applied concurrently.
