@@ -18,7 +18,7 @@ This post assumes you have a basic understanding of Raft, but here's a very quic
 
 ![Replicated state machine architecture](/assets/img/raft-head-of-line-blocking/replicated-state-machine.png)
 
-That last bullet is a big part of what lets Raft provide its guarantees, but it also means a single slow operation blocks everything queued behind it. Systems that need high throughput usually shard their state machines across many Raft groups, so other shards can keep making progress, but within a single shard every operation waits for the slow one to finish. This phenomenon is referred to as head-of-line blocking, the entry at the head of a queue blocks everything behind it. This blog post will focus on different ways of solving this problem in Raft. The ideas likely apply to many (maybe all?) other consensus algorithms too.
+That last bullet is a big part of what lets Raft provide its guarantees, but it also means a single slow operation blocks everything queued behind it. Systems that need high throughput usually shard their state machines across many Raft groups, so other shards can keep making progress, but within a single shard every operation waits for the slow one to finish. This phenomenon is referred to as head-of-line blocking, the entry at the head of a queue blocks everything behind it.
 
 Consider a Raft group that is replicating a durable hash map, with the following two operations: 
 
